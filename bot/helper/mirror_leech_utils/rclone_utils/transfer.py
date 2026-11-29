@@ -185,11 +185,11 @@ class RcloneTransferHelper:
                     "--drive-chunk-size",
                     "128M",
                     "--tpslimit",
-                    "1",
+                    "3",
                     "--tpslimit-burst",
-                    "1",
+                    "2",
                     "--transfers",
-                    "1",
+                    "3",
                 )
             )
 
@@ -312,12 +312,14 @@ class RcloneTransferHelper:
         if remote_type == "drive" and not self._listener.rc_flags:
             cmd.extend(
                 (
+                    "--drive-chunk-size",
+                    "128M",
                     "--tpslimit",
-                    "1",
+                    "3",
                     "--tpslimit-burst",
-                    "1",
+                    "2",
                     "--transfers",
-                    "1",
+                    "3",
                 )
             )
 
@@ -385,7 +387,7 @@ class RcloneTransferHelper:
                     "--tpslimit",
                     "3",
                     "--tpslimit-burst",
-                    "1",
+                    "2",
                     "--transfers",
                     "3",
                 )
